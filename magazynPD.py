@@ -9,7 +9,7 @@ st.markdown("Aplikacja do zarządzania towarami (Dodaj/Usuń) z wykorzystaniem l
 # Używamy st.session_state do przechowywania listy towarów.
 # Dzięki temu dane są zachowywane podczas interakcji użytkownika.
 if 'towary' not in st.session_state:
-    st.session_state['towary'] = ["Laptop", "Monitor", "Klawiatura"]
+    st.session_state['towary'] = ["Laptop", "Monitory", "Klawiatura"]
 
 # --- Funkcje Zarządzające ---
 
