@@ -6,20 +6,21 @@ st.title("📦 Prosty Magazyn")
 st.markdown("Aplikacja do zarządzania towarami (Dodaj/Usuń) z wykorzystaniem list w sesji Streamlit.")
 
 # --- Inicjalizacja Magazynu (Lista) ---
-# Używamy st.session_state do przechowywania listy towarów.
-# Dzięki temu dane są zachowywane podczas interakcji użytkownika.
+# Używamy st.session_state do przechowywania listy towarów, co zachowuje stan aplikacji.
 if 'towary' not in st.session_state:
-    st.session_state['towary'] = ["Laptop", "Monitory", "Klawiatura"]
+    st.session_state['towary'] = ["Laptop", "Monitor", "Klawiatura"]
 
 # --- Funkcje Zarządzające ---
 
 def dodaj_towar(nazwa):
     """Dodaje towar do listy (zapisanej w session_state)."""
-    if nazwa and nazwa not in st.session_state['towary']:
-        st.session_state['towary'].append(nazwa)
-        st.success(f"Dodano: **{nazwa}**")
-    elif nazwa in st.session_state['towary']:
-        st.warning(f"Towar **{nazwa}** już jest w magazynie!")
+    # Sprawdzanie i czyszczenie nazwy
+    nazwa_czysta = nazwa.strip()
+    if nazwa_czysta and nazwa_czysta not in st.session_state['towary']:
+        st.session_state['towary'].append(nazwa_czysta)
+        st.success(f"Dodano: **{nazwa_czysta}**")
+    elif nazwa_czysta in st.session_state['towary']:
+        st.warning(f"Towar **{nazwa_czysta}** już jest w magazynie!")
 
 def usun_towar(nazwa):
     """Usuwa towar z listy (zapisanej w session_state)."""
@@ -38,9 +39,7 @@ with st.form(key='dodawanie_form', clear_on_submit=True):
     przycisk_dodaj = st.form_submit_button("Dodaj do Magazynu")
 
     if przycisk_dodaj and nowy_towar:
-        # Usuwamy ewentualne białe znaki i normalizujemy wielkość liter dla lepszej kontroli
-        towar_do_dodania = nowy_towar.strip()
-        dodaj_towar(towar_do_dodania)
+        dodaj_towar(nowy_towar)
     elif przycisk_dodaj and not nowy_towar:
         st.warning("Proszę wpisać nazwę towaru.")
 
@@ -73,7 +72,12 @@ if st.session_state['towary']:
 
     if przycisk_usun and towar_do_usuniecia:
         usun_towar(towar_do_usuniecia)
-        # Aby wymusić odświeżenie widoku (np. zniknięcie wybranego elementu)
-        st.experimental_rerun()
+        
+        # ### POPRAWKA BŁĘDU ###
+        # Zastąpienie przestarzałego st.experimental_rerun()
+        # nowym, poprawnym st.rerun()
+        st.rerun() 
+        # #####################
+        
 else:
     st.info("Brak towarów do usunięcia.")
